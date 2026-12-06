@@ -1,57 +1,156 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="방문해 주셔서 감사합니다.">
-  <meta name="theme-color" content="#111827">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome</title>
-
-  <!-- Google Analytics 4: 실제 발급받은 G-측정ID로 교체한 뒤 아래 주석을 해제하세요.
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
-  -->
   <style>
-    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      padding: 24px; color: #f9fafb;
-      background: radial-gradient(circle at 15% 15%, #263b65 0, transparent 38%),
-                  linear-gradient(145deg, #0b1020, #111827 60%, #172033);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
     }
-    main {
-      width: min(100%, 720px); padding: clamp(28px, 7vw, 64px);
-      border: 1px solid rgba(255,255,255,.13); border-radius: 28px;
-      background: rgba(255,255,255,.055); box-shadow: 0 24px 80px rgba(0,0,0,.28);
-      text-align: center; backdrop-filter: blur(12px);
+    main { padding: 30px; }
+    h1 { font-size: 48px; margin-bottom: 15px; }
+    p { color: #aaa; line-height: 1.7; }
+    #consent {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 520px);
+      padding: 20px;
+      background: #222;
+      border: 1px solid #444;
+      border-radius: 12px;
+      text-align: left;
+      line-height: 1.6;
     }
-    .eyebrow { color: #a5b4fc; font-size: .78rem; letter-spacing: .18em; font-weight: 700; }
-    h1 { margin: 18px 0 12px; font-size: clamp(2.2rem, 8vw, 4.2rem); letter-spacing: -.05em; }
-    p { color: #cbd5e1; line-height: 1.8; margin: 0 auto; max-width: 470px; }
-    .rule { width: 48px; height: 3px; margin: 28px auto; border-radius: 9px; background: #818cf8; }
-    .note { font-size: .82rem; color: #94a3b8; }
-    footer { margin-top: 36px; font-size: .75rem; color: #64748b; }
+    #consent button {
+      margin-top: 12px;
+      margin-right: 8px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #accept { background: white; color: #111; }
+    #decline { background: #444; color: white; }
   </style>
 </head>
 <body>
   <main>
-    <div class="eyebrow">PERSONAL LANDING PAGE</div>
     <h1>Welcome.</h1>
-    <p>방문해 주셔서 감사합니다.<br>이 페이지는 현재 준비 중입니다.</p>
-    <div class="rule"></div>
-    <p class="note">새로운 소식과 안내가 이곳에 업데이트될 예정입니다.</p>
-    <footer>© <span id="year"></span> Personal Website</footer>
+    <p>방문해 주셔서 감사합니다.<br>
+    이 페이지는 현재 준비 중입니다.</p>
   </main>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 
-  <!-- Cloudflare Web Analytics: 대시보드에서 발급받은 공식 스니펫을 여기에 붙여넣으세요. -->
+  <section id="consent" hidden>
+    <strong>방문 기록 안내</strong>
+    <p>
+      방문 통계와 사이트 개선을 위해 동의를 받은 경우
+      페이지 방문 시간, 방문 페이지, 기기 종류, 브라우저,
+      운영체제 및 유입 경로를 기록합니다.
+      이름이나 비밀번호 등 입력 내용을 자동 수집하지 않습니다.
+      동의하지 않아도 사이트를 이용할 수 있습니다.
+    </p>
+    <button id="accept">동의하고 계속</button>
+    <button id="decline">동의하지 않음</button>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://jflshhgndlrbywbpsunc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Inklq__1S6yVTr6sxOj6YQ_zUOSHu5N";
+
+    const supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const consentBox = document.getElementById("consent");
+
+    function getId(storage, key) {
+      let value = storage.getItem(key);
+      if (!value) {
+        value = crypto.randomUUID();
+        storage.setItem(key, value);
+      }
+      return value;
+    }
+
+    function getDevice() {
+      const ua = navigator.userAgent;
+      if (/tablet|ipad/i.test(ua)) return "tablet";
+      if (/mobile|android|iphone/i.test(ua)) return "mobile";
+      return "desktop";
+    }
+
+    function getBrowser() {
+      const ua = navigator.userAgent;
+      if (ua.includes("Edg/")) return "Edge";
+      if (ua.includes("Chrome/")) return "Chrome";
+      if (ua.includes("Firefox/")) return "Firefox";
+      if (ua.includes("Safari/")) return "Safari";
+      return "Other";
+    }
+
+    function getOS() {
+      const ua = navigator.userAgent;
+      if (/Windows/i.test(ua)) return "Windows";
+      if (/Mac OS/i.test(ua)) return "macOS";
+      if (/Android/i.test(ua)) return "Android";
+      if (/iPhone|iPad/i.test(ua)) return "iOS";
+      if (/Linux/i.test(ua)) return "Linux";
+      return "Other";
+    }
+
+    async function recordVisit() {
+      const visitorId = getId(localStorage, "site_visitor_id");
+      const sessionId = getId(sessionStorage, "site_session_id");
+
+      const { error } = await supabase
+        .from("visitor_events")
+        .insert({
+          visitor_id: visitorId,
+          session_id: sessionId,
+          event_type: "page_view",
+          page_path: location.pathname,
+          referrer: document.referrer || null,
+          device_type: getDevice(),
+          browser: getBrowser(),
+          operating_system: getOS()
+        });
+
+      if (error) {
+        console.error("방문 기록 저장 실패:", error.message);
+      }
+    }
+
+    if (localStorage.getItem("analytics_consent") === "accepted") {
+      recordVisit();
+    } else if (!localStorage.getItem("analytics_consent")) {
+      consentBox.hidden = false;
+    }
+
+    document.getElementById("accept").addEventListener("click", () => {
+      localStorage.setItem("analytics_consent", "accepted");
+      consentBox.hidden = true;
+      recordVisit();
+    });
+
+    document.getElementById("decline").addEventListener("click", () => {
+      localStorage.setItem("analytics_consent", "declined");
+      consentBox.hidden = true;
+    });
+  </script>
 </body>
 </html>
