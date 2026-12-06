@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="방문해 주셔서 감사합니다.">
+  <meta name="theme-color" content="#111827">
+  <title>Welcome</title>
+
+  <!-- Google Analytics 4: 실제 발급받은 G-측정ID로 교체한 뒤 아래 주석을 해제하세요.
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #f9fafb;
+      background: radial-gradient(circle at 15% 15%, #263b65 0, transparent 38%),
+                  linear-gradient(145deg, #0b1020, #111827 60%, #172033);
+    }
+    main {
+      width: min(100%, 720px); padding: clamp(28px, 7vw, 64px);
+      border: 1px solid rgba(255,255,255,.13); border-radius: 28px;
+      background: rgba(255,255,255,.055); box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      text-align: center; backdrop-filter: blur(12px);
+    }
+    .eyebrow { color: #a5b4fc; font-size: .78rem; letter-spacing: .18em; font-weight: 700; }
+    h1 { margin: 18px 0 12px; font-size: clamp(2.2rem, 8vw, 4.2rem); letter-spacing: -.05em; }
+    p { color: #cbd5e1; line-height: 1.8; margin: 0 auto; max-width: 470px; }
+    .rule { width: 48px; height: 3px; margin: 28px auto; border-radius: 9px; background: #818cf8; }
+    .note { font-size: .82rem; color: #94a3b8; }
+    footer { margin-top: 36px; font-size: .75rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">PERSONAL LANDING PAGE</div>
+    <h1>Welcome.</h1>
+    <p>방문해 주셔서 감사합니다.<br>이 페이지는 현재 준비 중입니다.</p>
+    <div class="rule"></div>
+    <p class="note">새로운 소식과 안내가 이곳에 업데이트될 예정입니다.</p>
+    <footer>© <span id="year"></span> Personal Website</footer>
+  </main>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Cloudflare Web Analytics: 대시보드에서 발급받은 공식 스니펫을 여기에 붙여넣으세요. -->
+</body>
+</html>
