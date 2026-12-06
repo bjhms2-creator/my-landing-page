@@ -645,103 +645,101 @@
     });
 
     // Load membership status and access permissions
-    async function loadUserArea() {
-      if (mainPage.hidden) return;
 
-      hideAllPanels();
+async function loadUserArea() {
+  if (mainPage.hidden) return;
 
-      const { data: sessionData, error: sessionError } =
-        await supabaseClient.auth.getSession();
+  hideAllPanels();
 
-      if (sessionError || !sessionData.session) {
-        authPanel.hidden = false;
-        return;
-      }
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
 
-      const user = sessionData.session.user;
+  if (sessionError || !sessionData.session) {
+    authPanel.hidden = false;
+    return;
+  }
 
-      const { data: isAdmin, error: adminError } =
-        await supabaseClient.rpc("is_admin");
+  const user = sessionData.session.user;
 
-      if (!adminError && isAdmin === true) {
-        adminPanel.hidden = false;
-        await loadApplications();
-        return;
-      }
+  const { data: isAdmin, error: adminError } =
+    await supabaseClient.rpc("is_admin");
 
-      const { data: profile, error: profileError } =
-  await supabaseClient
-    .from("profiles")
-    .select("email, full_name, phone_number, country, city, district, status, created_at")
-    .eq("user_id", user.id)
-    .single();
+  if (!adminError && isAdmin === true) {
+    adminPanel.hidden = false;
+    await loadApplications();
+    return;
+  }
 
-      if (profileError || !profile) {
-        statusPanel.hidden = false;
-        $("statusMessage").textContent =
-          "Your account information could not be loaded. Please contact the administrator.";
-        return;
-      }
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from("profiles")
+      .select("email, full_name, phone_number, country, city, district, status, created_at")
+      .eq("user_id", user.id)
+      .single();
 
-      
-if (profile.status === "approved") {
-  memberPanel.hidden = false;
+  if (profileError || !profile) {
+    statusPanel.hidden = false;
+    $("statusMessage").textContent =
+      "Your account information could not be loaded. Please contact the administrator.";
+    return;
+  }
 
-  $("memberWelcome").textContent =
-    "Welcome, " + profile.full_name + ".";
+  if (profile.status === "approved") {
+    memberPanel.hidden = false;
 
-  const details = [
-    ["Full Name", profile.full_name],
-    ["Email", profile.email || user.email],
-    ["Phone Number", profile.phone_number],
-    ["Country", profile.country],
-    ["City", profile.city],
-    ["District", profile.district],
-    ["Joined", new Date(profile.created_at).toLocaleDateString()]
-  ];
+    $("memberWelcome").textContent =
+      "Welcome, " + profile.full_name + ".";
 
-  const detailsContainer = $("profileDetails");
-  detailsContainer.replaceChildren();
+    const details = [
+      ["Full Name", profile.full_name],
+      ["Email", profile.email || user.email],
+      ["Phone Number", profile.phone_number],
+      ["Country", profile.country],
+      ["City", profile.city],
+      ["District", profile.district],
+      ["Joined", new Date(profile.created_at).toLocaleDateString()]
+    ];
 
-  details.forEach(([label, value]) => {
-    const row = document.createElement("p");
-    row.style.margin = "8px 0";
-    row.style.overflowWrap = "anywhere";
+    const detailsContainer = $("profileDetails");
+    detailsContainer.replaceChildren();
 
-    const strong = document.createElement("strong");
-    strong.textContent = label + ": ";
+    details.forEach(([label, value]) => {
+      const row = document.createElement("p");
+      row.style.margin = "8px 0";
+      row.style.overflowWrap = "anywhere";
 
-    const span = document.createElement("span");
-    span.textContent = value || "-";
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
 
-    row.append(strong, span);
-    detailsContainer.appendChild(row);
-  });
+      const span = document.createElement("span");
+      span.textContent = value || "-";
 
-  $("editFullName").value = profile.full_name || "";
-  $("editPhoneNumber").value = profile.phone_number || "";
-  $("editCountry").value = profile.country || "";
-  $("editCity").value = profile.city || "";
-  $("editDistrict").value = profile.district || "";
+      row.append(strong, span);
+      detailsContainer.appendChild(row);
+    });
 
-  $("profileView").hidden = false;
-  $("profileEditForm").hidden = true;
-  $("profileMessage").textContent = "";
+    $("editFullName").value = profile.full_name || "";
+    $("editPhoneNumber").value = profile.phone_number || "";
+    $("editCountry").value = profile.country || "";
+    $("editCity").value = profile.city || "";
+    $("editDistrict").value = profile.district || "";
+
+    $("profileView").hidden = false;
+    $("profileEditForm").hidden = true;
+    $("profileMessage").textContent = "";
+
+  } else {
+    statusPanel.hidden = false;
+
+    if (profile.status === "rejected") {
+      $("statusMessage").textContent =
+        "Your application has been declined. Please contact the administrator if you have questions.";
+    } else {
+      $("statusMessage").textContent =
+        "Your application is awaiting administrator approval. Please check back later.";
+    }
   }
 }
-
-      } else {
-        statusPanel.hidden = false;
-
-        if (profile.status === "rejected") {
-          $("statusMessage").textContent =
-            "Your application has been declined. Please contact the administrator if you have questions.";
-        } else {
-          $("statusMessage").textContent =
-            "Your application is awaiting administrator approval. Please check back later.";
-        }
-      }
-    }
 
 // My Account: open edit form
 $("editProfileButton").addEventListener("click", () => {
