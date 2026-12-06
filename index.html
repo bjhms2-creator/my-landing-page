@@ -734,11 +734,12 @@ async function loadUserArea() {
     if (profile.status === "rejected") {
       $("statusMessage").textContent =
         "Your application has been declined. Please contact the administrator if you have questions.";
-    } else {
+        } else {
       $("statusMessage").textContent =
         "Your application is awaiting administrator approval. Please check back later.";
     }
   }
+}
 
 // My Account: open edit form
 $("editProfileButton").addEventListener("click", () => {
