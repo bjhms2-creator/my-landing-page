@@ -1,115 +1,375 @@
 
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome</title>
+  <title>Onlygirls</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: Arial, sans-serif;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Intro animation */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #111;
-      color: #fff;
-      font-family: Arial, sans-serif;
+      background: #ffffff;
+      animation: introFadeOut 0.7s ease 2.3s forwards;
+    }
+
+    #introLogo {
+      color: #2563eb;
+      font-size: clamp(42px, 9vw, 68px);
+      font-weight: bold;
+      letter-spacing: -2px;
+      opacity: 0;
+      animation: logoAppear 1.3s ease forwards;
+    }
+
+    @keyframes logoAppear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes introFadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    /* Main page */
+    #mainPage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
       text-align: center;
     }
-    main { padding: 30px; }
-    h1 { font-size: 48px; margin-bottom: 15px; }
-    p { color: #aaa; line-height: 1.7; }
-    #consent {
+
+    #mainPage h1 {
+      color: #2563eb;
+      font-size: 52px;
+      margin-bottom: 12px;
+    }
+
+    #mainPage p {
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    /* Modal background */
+    .overlay {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92%, 520px);
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
-      background: #222;
-      border: 1px solid #444;
-      border-radius: 12px;
-      text-align: left;
-      line-height: 1.6;
+      background: rgba(15, 23, 42, 0.35);
     }
-    #consent button {
-      margin-top: 12px;
-      margin-right: 8px;
-      padding: 10px 16px;
+
+    .modal {
+      width: min(100%, 480px);
+      padding: 32px 26px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+      text-align: center;
+      animation: modalAppear 0.45s ease;
+    }
+
+    @keyframes modalAppear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal h2 {
+      margin: 0 0 20px;
+      color: #1e293b;
+      font-size: 23px;
+    }
+
+    .modal p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 12px 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px 16px;
       border: 0;
-      border-radius: 6px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
+      transition: 0.2s;
     }
-    #accept { background: white; color: #111; }
-    #decline { background: #444; color: white; }
+
+    button:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 24px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    /* Analytics consent */
+    #consentModal {
+      z-index: 600;
+    }
+
+    .declined-message {
+      color: #dc2626 !important;
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px) {
+      .modal {
+        padding: 28px 20px;
+      }
+
+      .modal h2 {
+        font-size: 20px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main>
-    <h1>Welcome.</h1>
-    <p>방문해 주셔서 감사합니다.<br>
-    이 페이지는 현재 준비 중입니다.</p>
+
+  <!-- Logo intro -->
+  <div id="intro">
+    <div id="introLogo">Onlygirls</div>
+  </div>
+
+  <!-- Main page -->
+  <main id="mainPage" hidden>
+    <h1>Onlygirls</h1>
+    <p>A space of your own.</p>
   </main>
 
-  <section id="consent" hidden>
-    <strong>방문 기록 안내</strong>
-    <p>
-      방문 통계와 사이트 개선을 위해 동의를 받은 경우
-      페이지 방문 시간, 방문 페이지, 기기 종류, 브라우저,
-      운영체제 및 유입 경로를 기록합니다.
-      이름이나 비밀번호 등 입력 내용을 자동 수집하지 않습니다.
-      동의하지 않아도 사이트를 이용할 수 있습니다.
-    </p>
-    <button id="accept">동의하고 계속</button>
-    <button id="decline">동의하지 않음</button>
+  <!-- Age confirmation -->
+  <section id="ageModal" class="overlay" hidden>
+    <div class="modal">
+      <h2>User Agreement & Age Verification</h2>
+
+      <p>
+        By entering this website, you acknowledge and agree
+        to the following:
+      </p>
+
+      <p>
+        You must be at least 18 years old to access this website.
+      </p>
+
+      <p>
+        By clicking "Accept", you confirm that you meet
+        the age requirement and agree to our Terms & Conditions.
+      </p>
+
+      <div class="buttons">
+        <button id="ageAccept" class="primary">Accept</button>
+        <button id="ageDecline" class="secondary">Decline</button>
+      </div>
+
+      <div class="links">
+        <span>Privacy Policy</span>
+        <span>Terms & Conditions</span>
+      </div>
+
+      <p id="declinedMessage" class="declined-message" hidden>
+        Access denied. You must be at least 18 years old.
+      </p>
+    </div>
+  </section>
+
+  <!-- Analytics consent -->
+  <section id="consentModal" class="overlay" hidden>
+    <div class="modal">
+      <h2>Privacy & Analytics Notice</h2>
+
+      <p>
+        We use basic visitor analytics to understand website
+        traffic and improve our services.
+      </p>
+
+      <p>
+        If you agree, we may collect your visit time,
+        page path, device type, browser, operating system
+        and referral source.
+      </p>
+
+      <p>
+        We do not automatically collect names, passwords
+        or the contents of private input fields.
+        You can use this website without agreeing to analytics.
+      </p>
+
+      <div class="buttons">
+        <button id="accept" class="primary">Accept</button>
+        <button id="decline" class="secondary">Decline</button>
+      </div>
+    </div>
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    const SUPABASE_URL = "https://jflshhgndlrbywbpsunc.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_Inklq__1S6yVTr6sxOj6YQ_zUOSHu5N";
+    const SUPABASE_URL =
+      "https://jflshhgndlrbywbpsunc.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Inklq__1S6yVTr6sxOj6YQ_zUOSHu5N";
 
     const supabaseClient = window.supabase.createClient(
-       SUPABASE_URL,
-       SUPABASE_KEY
+      SUPABASE_URL,
+      SUPABASE_KEY
     );
 
-    const consentBox = document.getElementById("consent");
+    const intro = document.getElementById("intro");
+    const ageModal = document.getElementById("ageModal");
+    const consentModal = document.getElementById("consentModal");
+    const mainPage = document.getElementById("mainPage");
 
+    function showMainPage() {
+      mainPage.hidden = false;
+
+      if (localStorage.getItem("analytics_consent") === "accepted") {
+        recordVisit();
+      } else if (!localStorage.getItem("analytics_consent")) {
+        consentModal.hidden = false;
+      }
+    }
+
+    function enterWebsite() {
+      ageModal.hidden = true;
+      showMainPage();
+    }
+
+    // Start the website after the intro animation
+    setTimeout(() => {
+      intro.hidden = true;
+
+      if (localStorage.getItem("age_gate_accepted") === "accepted") {
+        showMainPage();
+      } else {
+        ageModal.hidden = false;
+      }
+    }, 3000);
+
+    // Age confirmation
+    document.getElementById("ageAccept").addEventListener("click", () => {
+      localStorage.setItem("age_gate_accepted", "accepted");
+      enterWebsite();
+    });
+
+    document.getElementById("ageDecline").addEventListener("click", () => {
+      document.getElementById("declinedMessage").hidden = false;
+      document.getElementById("ageAccept").disabled = true;
+      document.getElementById("ageDecline").disabled = true;
+    });
+
+    // Visitor analytics
     function getId(storage, key) {
       let value = storage.getItem(key);
+
       if (!value) {
         value = crypto.randomUUID();
         storage.setItem(key, value);
       }
+
       return value;
     }
 
     function getDevice() {
       const ua = navigator.userAgent;
+
       if (/tablet|ipad/i.test(ua)) return "tablet";
       if (/mobile|android|iphone/i.test(ua)) return "mobile";
+
       return "desktop";
     }
 
     function getBrowser() {
       const ua = navigator.userAgent;
+
       if (ua.includes("Edg/")) return "Edge";
       if (ua.includes("Chrome/")) return "Chrome";
       if (ua.includes("Firefox/")) return "Firefox";
       if (ua.includes("Safari/")) return "Safari";
+
       return "Other";
     }
 
     function getOS() {
       const ua = navigator.userAgent;
+
       if (/Windows/i.test(ua)) return "Windows";
       if (/Mac OS/i.test(ua)) return "macOS";
       if (/Android/i.test(ua)) return "Android";
       if (/iPhone|iPad/i.test(ua)) return "iOS";
       if (/Linux/i.test(ua)) return "Linux";
+
       return "Other";
     }
 
@@ -131,26 +391,22 @@
         });
 
       if (error) {
-        console.error("방문 기록 저장 실패:", error.message);
+        console.error("Visitor record failed:", error.message);
       }
     }
 
-    if (localStorage.getItem("analytics_consent") === "accepted") {
-      recordVisit();
-    } else if (!localStorage.getItem("analytics_consent")) {
-      consentBox.hidden = false;
-    }
-
+    // Analytics consent
     document.getElementById("accept").addEventListener("click", () => {
       localStorage.setItem("analytics_consent", "accepted");
-      consentBox.hidden = true;
+      consentModal.hidden = true;
       recordVisit();
     });
 
     document.getElementById("decline").addEventListener("click", () => {
       localStorage.setItem("analytics_consent", "declined");
-      consentBox.hidden = true;
+      consentModal.hidden = true;
     });
   </script>
+
 </body>
 </html>
