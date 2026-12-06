@@ -727,15 +727,6 @@ if (profile.status === "approved") {
   $("profileView").hidden = false;
   $("profileEditForm").hidden = true;
   $("profileMessage").textContent = "";
-} else {
-  statusPanel.hidden = false;
-
-  if (profile.status === "rejected") {
-    $("statusMessage").textContent =
-      "Your application has been declined. Please contact the administrator if you have questions.";
-  } else {
-    $("statusMessage").textContent =
-      "Your application is awaiting administrator approval. Please check back later.";
   }
 }
 
