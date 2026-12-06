@@ -333,15 +333,59 @@
       <button id="statusLogout" class="secondary full">Sign Out</button>
     </section>
 
-    <!-- Approved member page -->
-    <section id="memberPanel" class="panel" hidden>
-      <div class="member-header">
-        <h2>My Account</h2>
-        <button id="memberLogout" class="secondary">Sign Out</button>
-      </div>
-      <p id="memberWelcome" class="muted"></p>
-      <div class="status">Your membership is active.</div>
-    </section>
+   
+<!-- Approved member page -->
+<section id="memberPanel" class="panel" hidden>
+  <div class="member-header">
+    <h2>My Account</h2>
+    <button id="memberLogout" class="secondary">Sign Out</button>
+  </div>
+
+  <p id="memberWelcome" class="muted"></p>
+
+  <div class="status">Your membership is active.</div>
+
+  <div id="profileView">
+    <div class="application">
+      <div id="profileDetails"></div>
+    </div>
+    <button id="editProfileButton" class="primary full">
+      Edit Profile
+    </button>
+  </div>
+
+  <form id="profileEditForm" hidden>
+    <h2>Edit Personal Information</h2>
+
+    <input class="field" id="editFullName"
+      type="text" placeholder="Full name" required>
+
+    <input class="field" id="editPhoneNumber"
+      type="tel" placeholder="Phone number" required>
+
+    <input class="field" id="editCountry"
+      type="text" placeholder="Country" required>
+
+    <input class="field" id="editCity"
+      type="text" placeholder="City" required>
+
+    <input class="field" id="editDistrict"
+      type="text" placeholder="District / County" required>
+
+    <p class="muted">
+      Your email address and membership status cannot be changed here.
+    </p>
+
+    <div class="buttons">
+      <button type="submit" class="primary">Save Changes</button>
+      <button type="button" id="cancelProfileEdit"
+        class="secondary">Cancel</button>
+    </div>
+  </form>
+
+  <div id="profileMessage" class="message" aria-live="polite"></div>
+</section>
+
 
     <!-- Administrator page -->
     <section id="adminPanel" class="panel" hidden>
@@ -626,11 +670,11 @@
       }
 
       const { data: profile, error: profileError } =
-        await supabaseClient
-          .from("profiles")
-          .select("full_name, status")
-          .eq("user_id", user.id)
-          .single();
+  await supabaseClient
+    .from("profiles")
+    .select("email, full_name, phone_number, country, city, district, status, created_at")
+    .eq("user_id", user.id)
+    .single();
 
       if (profileError || !profile) {
         statusPanel.hidden = false;
@@ -639,10 +683,62 @@
         return;
       }
 
-      if (profile.status === "approved") {
-        memberPanel.hidden = false;
-        $("memberWelcome").textContent =
-          "Welcome, " + profile.full_name + ".";
+      
+if (profile.status === "approved") {
+  memberPanel.hidden = false;
+
+  $("memberWelcome").textContent =
+    "Welcome, " + profile.full_name + ".";
+
+  const details = [
+    ["Full Name", profile.full_name],
+    ["Email", profile.email || user.email],
+    ["Phone Number", profile.phone_number],
+    ["Country", profile.country],
+    ["City", profile.city],
+    ["District", profile.district],
+    ["Joined", new Date(profile.created_at).toLocaleDateString()]
+  ];
+
+  const detailsContainer = $("profileDetails");
+  detailsContainer.replaceChildren();
+
+  details.forEach(([label, value]) => {
+    const row = document.createElement("p");
+    row.style.margin = "8px 0";
+    row.style.overflowWrap = "anywhere";
+
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+
+    const span = document.createElement("span");
+    span.textContent = value || "-";
+
+    row.append(strong, span);
+    detailsContainer.appendChild(row);
+  });
+
+  $("editFullName").value = profile.full_name || "";
+  $("editPhoneNumber").value = profile.phone_number || "";
+  $("editCountry").value = profile.country || "";
+  $("editCity").value = profile.city || "";
+  $("editDistrict").value = profile.district || "";
+
+  $("profileView").hidden = false;
+  $("profileEditForm").hidden = true;
+  $("profileMessage").textContent = "";
+} else {
+  statusPanel.hidden = false;
+
+  if (profile.status === "rejected") {
+    $("statusMessage").textContent =
+      "Your application has been declined. Please contact the administrator if you have questions.";
+  } else {
+    $("statusMessage").textContent =
+      "Your application is awaiting administrator approval. Please check back later.";
+  }
+}
+
       } else {
         statusPanel.hidden = false;
 
@@ -655,6 +751,54 @@
         }
       }
     }
+
+// My Account: open edit form
+$("editProfileButton").addEventListener("click", () => {
+  $("profileView").hidden = true;
+  $("profileEditForm").hidden = false;
+  $("profileMessage").textContent = "";
+});
+
+// My Account: cancel editing
+$("cancelProfileEdit").addEventListener("click", () => {
+  $("profileEditForm").hidden = true;
+  $("profileView").hidden = false;
+  $("profileMessage").textContent = "";
+});
+
+// My Account: save updated information
+$("profileEditForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const saveButton =
+    $("profileEditForm").querySelector('button[type="submit"]');
+
+  saveButton.disabled = true;
+  $("profileMessage").textContent = "Saving changes...";
+
+  const { error } = await supabaseClient.rpc(
+    "update_my_profile",
+    {
+      new_full_name: $("editFullName").value.trim(),
+      new_phone_number: $("editPhoneNumber").value.trim(),
+      new_country: $("editCountry").value.trim(),
+      new_city: $("editCity").value.trim(),
+      new_district: $("editDistrict").value.trim()
+    }
+  );
+
+  saveButton.disabled = false;
+
+  if (error) {
+    $("profileMessage").textContent =
+      "Unable to save changes: " + error.message;
+    return;
+  }
+
+  $("profileMessage").textContent = "Changes saved successfully.";
+
+  await loadUserArea();
+});
 
     // Admin: load membership applications
     async function loadApplications() {
