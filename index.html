@@ -71,9 +71,9 @@
     const SUPABASE_URL = "https://jflshhgndlrbywbpsunc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Inklq__1S6yVTr6sxOj6YQ_zUOSHu5N";
 
-    const supabase = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
+    const supabaseClient = window.supabase.createClient(
+       SUPABASE_URL,
+       SUPABASE_KEY
     );
 
     const consentBox = document.getElementById("consent");
@@ -117,7 +117,7 @@
       const visitorId = getId(localStorage, "site_visitor_id");
       const sessionId = getId(sessionStorage, "site_session_id");
 
-      const { error } = await supabase
+      const { error } = await supabaseClient
         .from("visitor_events")
         .insert({
           visitor_id: visitorId,
