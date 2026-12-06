@@ -7,23 +7,18 @@
   <title>Onlygirls</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: #ffffff;
+      background: #fff;
       color: #1e293b;
       font-family: Arial, sans-serif;
     }
 
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
 
-    /* Intro animation */
     #intro {
       position: fixed;
       inset: 0;
@@ -31,8 +26,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
-      animation: introFadeOut 0.7s ease 2.3s forwards;
+      background: #fff;
+      animation: introFadeOut .7s ease 2.3s forwards;
     }
 
     #introLogo {
@@ -45,47 +40,150 @@
     }
 
     @keyframes logoAppear {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes introFadeOut {
-      to {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
     }
 
-    /* Main page */
     #mainPage {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 30px;
+      padding: 40px 20px;
+    }
+
+    .brand {
+      color: #2563eb;
+      font-size: 34px;
+      font-weight: bold;
+      text-align: center;
+      margin: 15px 0 8px;
+    }
+
+    .tagline {
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .panel {
+      width: min(100%, 480px);
+      margin: 20px auto;
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(15,23,42,.05);
+    }
+
+    .panel h2 {
+      margin: 0 0 20px;
+      font-size: 21px;
       text-align: center;
     }
 
-    #mainPage h1 {
-      color: #2563eb;
-      font-size: 52px;
-      margin-bottom: 12px;
+    .field {
+      width: 100%;
+      margin: 10px 0;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
     }
 
-    #mainPage p {
+    .field:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: #2563eb;
+    }
+
+    button {
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover { opacity: .85; }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .full { width: 100%; margin-top: 10px; }
+
+    .message {
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #2563eb;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .muted {
       color: #64748b;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .status {
+      padding: 16px;
+      margin: 15px 0;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      text-align: center;
       line-height: 1.7;
     }
 
-    /* Modal background */
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .member-header h2 { margin: 0; }
+
+    .application {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 12px 0;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .application-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .application-actions button { flex: 1; }
+
+    .approve { background: #2563eb; color: #fff; }
+    .reject { background: #fee2e2; color: #b91c1c; }
+
     .overlay {
       position: fixed;
       inset: 0;
@@ -94,34 +192,29 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(15,23,42,.35);
     }
+
+    #consentModal { z-index: 600; }
 
     .modal {
       width: min(100%, 480px);
       padding: 32px 26px;
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 20px 60px rgba(15,23,42,.12);
       text-align: center;
-      animation: modalAppear 0.45s ease;
+      animation: modalAppear .45s ease;
     }
 
     @keyframes modalAppear {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .modal h2 {
       margin: 0 0 20px;
-      color: #1e293b;
       font-size: 23px;
     }
 
@@ -138,31 +231,7 @@
       margin-top: 26px;
     }
 
-    button {
-      flex: 1;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    button:hover {
-      opacity: 0.85;
-      transform: translateY(-1px);
-    }
-
-    .primary {
-      background: #2563eb;
-      color: #ffffff;
-    }
-
-    .secondary {
-      background: #e2e8f0;
-      color: #334155;
-    }
+    .buttons button { flex: 1; }
 
     .links {
       display: flex;
@@ -173,59 +242,126 @@
       font-size: 12px;
     }
 
-    /* Analytics consent */
-    #consentModal {
-      z-index: 600;
-    }
-
     .declined-message {
       color: #dc2626 !important;
       font-weight: bold;
     }
 
     @media (max-width: 480px) {
-      .modal {
-        padding: 28px 20px;
-      }
-
-      .modal h2 {
-        font-size: 20px;
-      }
+      .panel { padding: 22px 18px; }
+      .modal { padding: 28px 20px; }
+      .modal h2 { font-size: 20px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Logo intro -->
   <div id="intro">
     <div id="introLogo">Onlygirls</div>
   </div>
 
-  <!-- Main page -->
   <main id="mainPage" hidden>
-    <h1>Onlygirls</h1>
-    <p>A space of your own.</p>
+    <div class="brand">Onlygirls</div>
+    <p class="tagline">A space of your own.</p>
+
+    <!-- Login and registration -->
+    <section id="authPanel" class="panel" hidden>
+      <h2>Welcome</h2>
+      <p class="muted">Sign in or create an account to continue.</p>
+
+      <form id="loginForm">
+        <input class="field" id="loginEmail" type="email"
+          placeholder="Email address" autocomplete="email" required>
+
+        <input class="field" id="loginPassword" type="password"
+          placeholder="Password" autocomplete="current-password" required>
+
+        <button class="primary full" type="submit">Sign In</button>
+      </form>
+
+      <div id="loginMessage" class="message" aria-live="polite"></div>
+
+      <hr style="border:0;border-top:1px solid #e2e8f0;margin:28px 0;">
+
+      <h2>Create Account</h2>
+
+      <form id="signupForm">
+        <input class="field" id="fullName" type="text"
+          placeholder="Full name" autocomplete="name" required>
+
+        <input class="field" id="signupEmail" type="email"
+          placeholder="Email address" autocomplete="email" required>
+
+        <input class="field" id="signupPassword" type="password"
+          placeholder="Password (at least 8 characters)"
+          autocomplete="new-password" minlength="8" required>
+
+        <input class="field" id="phoneNumber" type="tel"
+          placeholder="Phone number" autocomplete="tel" required>
+
+        <input class="field" id="country" type="text"
+          placeholder="Country" autocomplete="country-name" required>
+
+        <input class="field" id="city" type="text"
+          placeholder="City" required>
+
+        <input class="field" id="district" type="text"
+          placeholder="District / County" required>
+
+        <p class="muted">
+          Your application will be reviewed by an administrator.
+          Your account will remain pending until approved.
+        </p>
+
+        <label class="muted" style="display:block;text-align:left;">
+          <input id="privacyAgreement" type="checkbox" required>
+          I agree to the collection and use of the information
+          I provide for account registration and membership management.
+        </label>
+
+        <button class="primary full" type="submit">Create Account</button>
+      </form>
+
+      <div id="signupMessage" class="message" aria-live="polite"></div>
+    </section>
+
+    <!-- Pending / rejected account -->
+    <section id="statusPanel" class="panel" hidden>
+      <h2>Application Status</h2>
+      <div id="statusMessage" class="status"></div>
+      <button id="statusLogout" class="secondary full">Sign Out</button>
+    </section>
+
+    <!-- Approved member page -->
+    <section id="memberPanel" class="panel" hidden>
+      <div class="member-header">
+        <h2>My Account</h2>
+        <button id="memberLogout" class="secondary">Sign Out</button>
+      </div>
+      <p id="memberWelcome" class="muted"></p>
+      <div class="status">Your membership is active.</div>
+    </section>
+
+    <!-- Administrator page -->
+    <section id="adminPanel" class="panel" hidden>
+      <div class="member-header">
+        <h2>Admin Dashboard</h2>
+        <button id="adminLogout" class="secondary">Sign Out</button>
+      </div>
+
+      <p class="muted">Membership application management</p>
+      <div id="applicationList" aria-live="polite"></div>
+    </section>
   </main>
 
   <!-- Age confirmation -->
   <section id="ageModal" class="overlay" hidden>
     <div class="modal">
       <h2>User Agreement & Age Verification</h2>
-
-      <p>
-        By entering this website, you acknowledge and agree
-        to the following:
-      </p>
-
-      <p>
-        You must be at least 18 years old to access this website.
-      </p>
-
-      <p>
-        By clicking "Accept", you confirm that you meet
-        the age requirement and agree to our Terms & Conditions.
-      </p>
+      <p>By entering this website, you acknowledge and agree to the following:</p>
+      <p>You must be at least 18 years old to access this website.</p>
+      <p>By clicking "Accept", you confirm that you meet the age requirement and agree to our Terms & Conditions.</p>
 
       <div class="buttons">
         <button id="ageAccept" class="primary">Accept</button>
@@ -247,23 +383,9 @@
   <section id="consentModal" class="overlay" hidden>
     <div class="modal">
       <h2>Privacy & Analytics Notice</h2>
-
-      <p>
-        We use basic visitor analytics to understand website
-        traffic and improve our services.
-      </p>
-
-      <p>
-        If you agree, we may collect your visit time,
-        page path, device type, browser, operating system
-        and referral source.
-      </p>
-
-      <p>
-        We do not automatically collect names, passwords
-        or the contents of private input fields.
-        You can use this website without agreeing to analytics.
-      </p>
+      <p>We use basic visitor analytics to understand website traffic and improve our services.</p>
+      <p>If you agree, we may collect your visit time, page path, device type, browser, operating system and referral source.</p>
+      <p>We do not automatically collect names, passwords or the contents of private input fields. You can use this website without agreeing to analytics.</p>
 
       <div class="buttons">
         <button id="accept" class="primary">Accept</button>
@@ -279,17 +401,31 @@
       "https://jflshhgndlrbywbpsunc.supabase.co";
 
     const SUPABASE_KEY =
-      "sb_publishable_Inklq__1S6yVTr6sxOj6YQ_zUOSHu5N";
+      "sb_publishable_Inklq__1S6yVTr6sxOj5N";
 
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_KEY
     );
 
-    const intro = document.getElementById("intro");
-    const ageModal = document.getElementById("ageModal");
-    const consentModal = document.getElementById("consentModal");
-    const mainPage = document.getElementById("mainPage");
+    const $ = (id) => document.getElementById(id);
+
+    const intro = $("intro");
+    const ageModal = $("ageModal");
+    const consentModal = $("consentModal");
+    const mainPage = $("mainPage");
+
+    const authPanel = $("authPanel");
+    const statusPanel = $("statusPanel");
+    const memberPanel = $("memberPanel");
+    const adminPanel = $("adminPanel");
+
+    function hideAllPanels() {
+      authPanel.hidden = true;
+      statusPanel.hidden = true;
+      memberPanel.hidden = true;
+      adminPanel.hidden = true;
+    }
 
     function showMainPage() {
       mainPage.hidden = false;
@@ -299,6 +435,8 @@
       } else if (!localStorage.getItem("analytics_consent")) {
         consentModal.hidden = false;
       }
+
+      loadUserArea();
     }
 
     function enterWebsite() {
@@ -306,7 +444,6 @@
       showMainPage();
     }
 
-    // Start the website after the intro animation
     setTimeout(() => {
       intro.hidden = true;
 
@@ -317,16 +454,15 @@
       }
     }, 3000);
 
-    // Age confirmation
-    document.getElementById("ageAccept").addEventListener("click", () => {
+    $("ageAccept").addEventListener("click", () => {
       localStorage.setItem("age_gate_accepted", "accepted");
       enterWebsite();
     });
 
-    document.getElementById("ageDecline").addEventListener("click", () => {
-      document.getElementById("declinedMessage").hidden = false;
-      document.getElementById("ageAccept").disabled = true;
-      document.getElementById("ageDecline").disabled = true;
+    $("ageDecline").addEventListener("click", () => {
+      $("declinedMessage").hidden = false;
+      $("ageAccept").disabled = true;
+      $("ageDecline").disabled = true;
     });
 
     // Visitor analytics
@@ -343,33 +479,27 @@
 
     function getDevice() {
       const ua = navigator.userAgent;
-
       if (/tablet|ipad/i.test(ua)) return "tablet";
       if (/mobile|android|iphone/i.test(ua)) return "mobile";
-
       return "desktop";
     }
 
     function getBrowser() {
       const ua = navigator.userAgent;
-
       if (ua.includes("Edg/")) return "Edge";
       if (ua.includes("Chrome/")) return "Chrome";
       if (ua.includes("Firefox/")) return "Firefox";
       if (ua.includes("Safari/")) return "Safari";
-
       return "Other";
     }
 
     function getOS() {
       const ua = navigator.userAgent;
-
       if (/Windows/i.test(ua)) return "Windows";
       if (/Mac OS/i.test(ua)) return "macOS";
       if (/Android/i.test(ua)) return "Android";
       if (/iPhone|iPad/i.test(ua)) return "iOS";
       if (/Linux/i.test(ua)) return "Linux";
-
       return "Other";
     }
 
@@ -395,18 +525,251 @@
       }
     }
 
-    // Analytics consent
-    document.getElementById("accept").addEventListener("click", () => {
+    $("accept").addEventListener("click", () => {
       localStorage.setItem("analytics_consent", "accepted");
       consentModal.hidden = true;
       recordVisit();
     });
 
-    document.getElementById("decline").addEventListener("click", () => {
+    $("decline").addEventListener("click", () => {
       localStorage.setItem("analytics_consent", "declined");
       consentModal.hidden = true;
     });
-  </script>
 
+    // Login
+    $("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      $("loginMessage").textContent = "Signing in...";
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: $("loginEmail").value.trim(),
+        password: $("loginPassword").value
+      });
+
+      if (error) {
+        $("loginMessage").textContent = error.message;
+        return;
+      }
+
+      $("loginMessage").textContent = "";
+      await loadUserArea();
+    });
+
+    // Registration
+    $("signupForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!$("privacyAgreement").checked) return;
+
+      const fullName = $("fullName").value.trim();
+      const email = $("signupEmail").value.trim();
+      const password = $("signupPassword").value;
+
+      $("signupMessage").textContent = "Creating your account...";
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: location.origin + location.pathname,
+          data: {
+            full_name: fullName,
+            phone_number: $("phoneNumber").value.trim(),
+            country: $("country").value.trim(),
+            city: $("city").value.trim(),
+            district: $("district").value.trim()
+          }
+        }
+      });
+
+      if (error) {
+        $("signupMessage").textContent = error.message;
+        return;
+      }
+
+      if (data.session) {
+        $("signupMessage").textContent =
+          "Account created. Your application is pending approval.";
+        await loadUserArea();
+      } else {
+        $("signupMessage").textContent =
+          "Registration received. Please check your email to confirm your account. Your application will be reviewed after confirmation.";
+      }
+
+      $("signupForm").reset();
+    });
+
+    // Load membership status and access permissions
+    async function loadUserArea() {
+      if (mainPage.hidden) return;
+
+      hideAllPanels();
+
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        authPanel.hidden = false;
+        return;
+      }
+
+      const user = sessionData.session.user;
+
+      const { data: isAdmin, error: adminError } =
+        await supabaseClient.rpc("is_admin");
+
+      if (!adminError && isAdmin === true) {
+        adminPanel.hidden = false;
+        await loadApplications();
+        return;
+      }
+
+      const { data: profile, error: profileError } =
+        await supabaseClient
+          .from("profiles")
+          .select("full_name, status")
+          .eq("user_id", user.id)
+          .single();
+
+      if (profileError || !profile) {
+        statusPanel.hidden = false;
+        $("statusMessage").textContent =
+          "Your account information could not be loaded. Please contact the administrator.";
+        return;
+      }
+
+      if (profile.status === "approved") {
+        memberPanel.hidden = false;
+        $("memberWelcome").textContent =
+          "Welcome, " + profile.full_name + ".";
+      } else {
+        statusPanel.hidden = false;
+
+        if (profile.status === "rejected") {
+          $("statusMessage").textContent =
+            "Your application has been declined. Please contact the administrator if you have questions.";
+        } else {
+          $("statusMessage").textContent =
+            "Your application is awaiting administrator approval. Please check back later.";
+        }
+      }
+    }
+
+    // Admin: load membership applications
+    async function loadApplications() {
+      const list = $("applicationList");
+      list.textContent = "Loading applications...";
+
+      const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("user_id, email, full_name, phone_number, country, city, district, status, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        list.textContent = "Unable to load applications: " + error.message;
+        return;
+      }
+
+      list.replaceChildren();
+
+      if (!data || data.length === 0) {
+        list.textContent = "No applications found.";
+        return;
+      }
+
+      data.forEach((profile) => {
+        const card = document.createElement("div");
+        card.className = "application";
+
+        const details = document.createElement("div");
+        details.textContent =
+          "Name: " + profile.full_name +
+          "\nEmail: " + (profile.email || "") +
+          "\nPhone: " + (profile.phone_number || "") +
+          "\nCountry: " + (profile.country || "") +
+          "\nCity: " + (profile.city || "") +
+          "\nDistrict: " + (profile.district || "") +
+          "\nStatus: " + profile.status +
+          "\nApplied: " + new Date(profile.created_at).toLocaleString();
+
+        details.style.whiteSpace = "pre-line";
+        card.appendChild(details);
+
+        if (profile.status === "pending") {
+          const actions = document.createElement("div");
+          actions.className = "application-actions";
+
+          const approveButton = document.createElement("button");
+          approveButton.className = "approve";
+          approveButton.textContent = "Approve";
+          approveButton.addEventListener("click", () =>
+            updateApplication(profile.user_id, "approved")
+          );
+
+          const rejectButton = document.createElement("button");
+          rejectButton.className = "reject";
+          rejectButton.textContent = "Reject";
+          rejectButton.addEventListener("click", () =>
+            updateApplication(profile.user_id, "rejected")
+          );
+
+          actions.append(approveButton, rejectButton);
+          card.appendChild(actions);
+        }
+
+        list.appendChild(card);
+      });
+    }
+
+    // Admin: approve or reject
+    async function updateApplication(userId, newStatus) {
+      const action = newStatus === "approved" ? "approve" : "reject";
+
+      if (!confirm("Are you sure you want to " + action + " this application?")) {
+        return;
+      }
+
+      const { error } = await supabaseClient.rpc(
+        "set_application_status",
+        {
+          target_user_id: userId,
+          new_status: newStatus
+        }
+      );
+
+      if (error) {
+        alert("Update failed: " + error.message);
+        return;
+      }
+
+      await loadApplications();
+    }
+
+    // Sign out
+    async function signOut() {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        alert("Sign out failed: " + error.message);
+        return;
+      }
+
+      await loadUserArea();
+    }
+
+    $("memberLogout").addEventListener("click", signOut);
+    $("statusLogout").addEventListener("click", signOut);
+    $("adminLogout").addEventListener("click", signOut);
+
+    // Refresh interface after authentication changes
+    supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT" ||
+          event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
+        setTimeout(() => loadUserArea(), 0);
+      }
+    });
+
+  </script>
 </body>
 </html>
